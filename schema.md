@@ -2,11 +2,12 @@
 - has_many: businesses (business_id, integer, optional)
 - has_many: followed_businesses (through: businesses_i_love)
 - has_many: reviews (reviews)
-- username: string, required
 - password_digest: string, required
 - session_token: string, required
-- first_name: string, optional
-- last_name: string, optional
+- first_name: string, required
+- last_name: string, required
+- email: string, required
+- birthday: date, optional
 - business_owner: boolean, optional
 - address: string, optional
 - profile_picture: image, optional
@@ -19,13 +20,15 @@
 - has_many: reviews (reviews)
 - business_name: string, required
 - price: integer, required
-- categories
 - address: string, required
 - main_picture: image, required
 - hours: date-time, required
 - website: string, optional
 - phone_number: string, required
 - rating: integer, required
+- neighborhood: string, required (maybe don't need this)
+- delivery: boolean, required
+- takeout: boolean, required
 
 **Businesses I Love aka Favorites (Join)**
 - has_many: users (users)
