@@ -1,5 +1,7 @@
 **Users**
-has_many: businesses (business_id, integer, optional)
+- has_many: businesses (business_id, integer, optional)
+- has_many: followed_businesses (through: businesses_i_love)
+- has_many: reviews
 - username: string, required
 - password_digest: string, required
 - session_token: string, required
@@ -10,9 +12,10 @@ has_many: businesses (business_id, integer, optional)
 - profile_picture: image, optional
 
 **Businesses**
-belongs_to: owner (user_id, integer, required)
-has_many: followers
-has_many: pictures
+- belongs_to: owner (user_id, integer, required)
+- has_many: followers (through businesses_i_love)
+- has_many: categories (through business_categories)
+- has_many: pictures
 - business_name: string, required
 - price: integer, required
 - categories
@@ -24,13 +27,30 @@ has_many: pictures
 - rating: integer, required
 
 **Businesses I Love aka Favorites (Join)**
+- has_many: users
+- has_many: businesses
 - user_id
 - business_id
 
 **Categories**
+- has_many: businesses (through: business_categories)
 - category_name: string, required
 
-**Business Pictures**
+**Business Categories (Join)**
+- belongs_to: business
+- belongs_to: categories
 - business_id
-- image_id
-- image
+- category_id
+
+**Business Pictures**
+- belongs_to: business
+- business_id
+- image, image, required
+
+**Reviews**
+- belongs_to: author (user_id)
+- belongs_to: business
+- user_id
+- business_id
+- rating: integer, required
+- review: text, required
