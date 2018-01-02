@@ -2,11 +2,11 @@
 - has_many: businesses (business_id, integer, optional)
 - has_many: followed_businesses (through: businesses_i_love)
 - has_many: reviews (reviews)
+- email: string, required
 - password_digest: string, required
 - session_token: string, required
 - first_name: string, required
 - last_name: string, required
-- email: string, required
 - birthday: date, optional
 - business_owner: boolean, optional
 - address: string, optional
