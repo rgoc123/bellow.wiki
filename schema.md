@@ -57,4 +57,4 @@
 - user_id
 - business_id
 - rating: integer, required
-- review: text, required
+- body: text, required
